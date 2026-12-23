@@ -26,5 +26,5 @@ if extra:
 if git("status", "--porcelain"):
     date = re.search(r"\d{4}-\d\d-\d\d", (HERE / "data/weeks.js").read_text(encoding="utf-8"))
     git("commit", "-q", "-m", f"자료 업데이트 {date.group() if date else ''}".strip())
-git("push", "-q", "origin", "main")
+git("push", "-q", "origin", "HEAD:main")
 print(f"웹사이트에 올림: {SITE} (1~2분 뒤 반영)")

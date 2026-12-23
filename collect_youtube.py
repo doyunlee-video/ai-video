@@ -97,7 +97,9 @@ def subtitles(vid, langs):
             text = re.sub(r"\s+", " ", text).strip()
             if text:
                 return date, text, "", desc
-        return date, "", err.strip()[-200:], desc
+        # 원인을 알 수 있게 ERROR 줄의 앞부분을 남긴다
+        why = next((l for l in err.splitlines() if l.startswith("ERROR")), err.strip()[-200:])
+        return date, "", why[:200], desc
 
 
 def transcript(vid):
@@ -165,4 +167,5 @@ raw.mkdir(exist_ok=True)
     {"collectedAt": datetime.now().isoformat(timespec="seconds"), "videos": videos},
     ensure_ascii=False, indent=1), encoding="utf-8")
 print(f"영상 {len(videos)}개, 자막 {sum(bool(v.get('transcript')) for v in videos)}개, "
-      f"광고로 제외 {sum('ad' in v and 'transcript' not in v for v in videos)}개")
+      f"광고로 제외 {sum('ad' in v and 'transcript' not in v for v in videos)}개, "
+      f"유튜브가 막음 {sum('not a bot' in v.get('error', '') for v in videos)}개")
