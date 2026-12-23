@@ -9,7 +9,6 @@
 !/collect_youtube.py
 !/publish.py
 !/upload.py
-!/channels.json
 !/data/
 /data/*
 !/data/models.json

@@ -7,7 +7,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 SITE = "https://doyunlee-video.github.io/ai-video/"
-ALLOWED = re.compile(r"\.gitignore|\.nojekyll|index\.html|icon\.ico|(CLAUDE|UPDATE)\.md|(collect_youtube|publish|upload)\.py|channels\.json|data/models\.json|data/(latest|weeks)\.js|data/history/\d{4}-\d\d-\d\d\.js")
+ALLOWED = re.compile(r"\.gitignore|\.nojekyll|index\.html|icon\.ico|(CLAUDE|UPDATE)\.md|(collect_youtube|publish|upload)\.py|data/models\.json|data/(latest|weeks)\.js|data/history/\d{4}-\d\d-\d\d\.js")
 ENV = {**os.environ, "GIT_TERMINAL_PROMPT": "0", "GCM_INTERACTIVE": "never"}
 
 
