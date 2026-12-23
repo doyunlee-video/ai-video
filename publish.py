@@ -7,6 +7,7 @@ from pathlib import Path
 DATA = Path(__file__).resolve().parent / "data"
 STATUS = {"new", "current", "preview", "fading", "retired"}
 PROBLEMS = {"face", "consistency", "motion", "quality", "audio", "price", "limit"}
+SCORES = PROBLEMS - {"limit"}  # 지표 6개
 SOURCE_TYPES = {"youtube", "instagram", "web", "official"}  # 판매 사이트 글(vendor)은 받지 않는다
 
 
@@ -44,6 +45,12 @@ def check(d):
         points(f"{n} 단점", m.get("weaknesses"))
         for p in m.get("weaknesses") or []:
             need(p.get("c") in PROBLEMS, f"{n} 단점: 문제 종류(c) 오류 - {p.get('t')}")
+        scores = m.get("scores")
+        need(isinstance(scores, dict), f"{n}: scores 없음 (근거가 없으면 빈 {{}})")
+        for c, p in (scores or {}).items():
+            need(c in SCORES, f"{n} 지표: 종류 오류 - {c}")
+            need(type(p.get("v")) is int and 1 <= p["v"] <= 5, f"{n} 지표 {c}: 점수는 1~5 정수")
+            points(f"{n} 지표 {c}", [p])
     points("이번 주 소식", d.get("news"))
     for n in d.get("news", []):
         need(n.get("model") in (None, *ids), f"소식: 없는 모델 {n.get('model')}")
