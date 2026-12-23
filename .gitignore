@@ -1,0 +1,10 @@
+# 웹사이트에 필요한 파일만 올린다
+/*
+!/.gitignore
+!/index.html
+!/icon.ico
+!/data/
+/data/*
+!/data/latest.js
+!/data/weeks.js
+!/data/history/
