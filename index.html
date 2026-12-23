@@ -88,6 +88,19 @@ dl{margin:0}
 #found>li:first-child h3{font-size:clamp(28px,2.4vw,40px)}
 #found>li:first-child :is(a,.sub,.warn){color:#b9b9c0}#found>li:first-child h3 :is(a,.sub){color:#fff}
 #found li li{padding:4px 0}
+#grid{width:100%;border-collapse:separate;border-spacing:2px;margin-top:16px;table-layout:fixed}
+#grid th{padding:8px 4px;font-size:16px;line-height:1.3}
+#grid th:first-child{width:28%;text-align:left}
+#grid thead button{width:100%;min-height:44px;padding:4px 0;font-weight:700;border-radius:10px}
+#grid thead button:hover{background:#e8e8ed}
+#grid [aria-sort] button{color:var(--blue);text-decoration:underline;text-underline-offset:5px}
+#grid td{height:44px;padding:0;text-align:center;font-weight:700;border-radius:8px}
+#grid td:not([class]){color:var(--sub);font-weight:400}
+.v1{background:#e3eefa}.v2{background:#bcd8f5}.v3{background:#86b9ec}.v4{background:#1b6fc2;color:#fff}.v5{background:#003f82;color:#fff}
+.key{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:12px}.key b{display:inline-block;width:26px;border-radius:6px;text-align:center;margin-right:6px}
+.meters li{display:grid;grid-template-columns:84px 120px 44px 1fr;gap:4px 12px;align-items:center;padding:6px 0}
+.meter{height:10px;border-radius:5px;background:#d3e4f7;overflow:hidden}.meter i{display:block;height:100%;border-radius:0 5px 5px 0;background:var(--blue)}
+.compare .meters li{grid-template-columns:84px 1fr 44px}.compare .meters li>:last-child{grid-column:1/-1}
 .warn{margin-top:10px;color:var(--bad)}
 .src{margin-top:14px;padding-left:28px;list-style:decimal;font-size:15px}.src li{margin-bottom:6px}
 .empty{padding:20px 0;color:var(--sub)}
@@ -98,7 +111,7 @@ input[type=checkbox]{width:20px;height:20px;accent-color:var(--blue)}
 footer{padding:clamp(40px,4vw,72px) var(--pad) 72px}
 @media(min-width:1100px){#found{grid-template-columns:1fr 1fr}#found>li:first-child{grid-column:1/-1}.src{columns:2;column-gap:64px}}
 @media(max-width:1099px){.tiles{grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px}.tiles button{min-height:140px;gap:20px;padding:20px}}
-@media(max-width:700px){#say div{flex-direction:column}.bar{flex-direction:column;align-items:flex-start;gap:4px}.cats{max-width:100%}html{scroll-padding-top:110px}.model{scroll-margin-top:110px}.con li{grid-template-columns:1fr;gap:0}.tiles button{min-height:0}}
+@media(max-width:700px){#say div{flex-direction:column}.bar{flex-direction:column;align-items:flex-start;gap:4px}.cats{max-width:100%}html{scroll-padding-top:110px}.model{scroll-margin-top:110px}.con li{grid-template-columns:1fr;gap:0}.tiles button{min-height:0}.meters li{grid-template-columns:84px 1fr 44px}.meters li>:last-child{grid-column:1/-1}#grid th{font-size:13px;padding:6px 1px}}
 </style>
 </head>
 <body>
@@ -113,6 +126,10 @@ footer{padding:clamp(40px,4vw,72px) var(--pad) 72px}
    <div class="chips" id="problems"></div>
    <h3 class="pt good" id="solveTitle"></h3><ul class="cards" id="solveList"></ul>
    <details class="more" id="problemBox"><summary id="problemTitle"></summary><ul class="cards" id="problemList"></ul></details></section>
+  <section class="pad" id="gridBox"><h2>툴별 지표 한눈에 보기</h2>
+   <p class="sub">숫자가 클수록 그 부분의 평이 좋습니다. 항목 이름을 누르면 점수가 높은 순서로 바뀌고, 툴 이름을 누르면 점수의 이유와 출처가 나옵니다.</p>
+   <table id="grid"><thead></thead><tbody></tbody></table>
+   <div class="key sub" id="gridKey"></div><p class="sub" id="gridNote"></p></section>
   <section class="pad"><h2>이번 주 소식</h2><ul class="cards" id="news"></ul>
    <details class="more" id="newsMore"><summary>소식 더 보기</summary><ul class="cards" id="newsRest"></ul></details></section>
  </div>
@@ -135,6 +152,8 @@ const $=id=>document.getElementById(id),wide=matchMedia("(min-width:1100px)");
 const STATUS={new:"신규",current:"",preview:"미리보기 버전",fading:"단계적 종료 중",retired:"서비스 종료"};
 const TYPES={youtube:"유튜브",instagram:"인스타그램",web:"웹",vendor:"판매처 글",official:"제작사 공식"};
 const PROBLEMS={face:"얼굴·인물",consistency:"장면이 바뀜",motion:"움직임·사물",quality:"화질·질감",audio:"소리·한국어",price:"가격",limit:"이용 제한·주의"};
+const SCORES={face:"얼굴·인물",consistency:"장면 연결",motion:"움직임",quality:"화질",audio:"소리",price:"저렴함"};
+const LEVELS=["기능이 없거나 크게 약함","아쉽다는 평이 많음","엇갈리거나 무난함","좋다는 평이 많음","비교 후기에서 최고 평"];
 const SOLVES={face:"얼굴·인물에 강한 툴",consistency:"장면이 잘 이어지는 툴",motion:"움직임·사물에 강한 툴",quality:"화질·질감이 좋은 툴",audio:"소리·한국어에 강한 툴",price:"가격 부담이 적은 툴",limit:"시작하기 쉬운 툴"};
 // 수집한 글은 모두 텍스트로만 넣는다 (HTML 로 해석하지 않음)
 function el(tag,props={},...kids){const e=Object.assign(document.createElement(tag),props);e.append(...kids);return e}
@@ -157,6 +176,20 @@ function drawProblems(){const live=D.models.filter(m=>m.status!=="retired");
  const cs=Object.keys(PROBLEMS).filter(c=>(D.solves||{})[c]||live.some(m=>m.weaknesses.some(p=>p.c===c)));
  $("problems").replaceChildren(...cs.map(c=>{const b=el("button",{type:"button",textContent:PROBLEMS[c],onclick(){pickProblem(c)}});b.dataset.c=c;return b}));
  if(cs.length)pickProblem(cs[0])}
+// 지표: 후기를 읽고 매긴 1~5점. 근거가 없는 항목은 빈칸으로 둔다
+function drawGrid(by){const live=D.models.filter(m=>m.status!=="retired"),v=(m,c)=>m.scores?.[c]?.v||0;
+ const rows=live.filter(m=>Object.keys(m.scores||{}).length),none=live.filter(m=>!rows.includes(m));
+ $("gridBox").hidden=!rows.length;if(by)rows.sort((a,b)=>v(b,by)-v(a,by));
+ $("grid").tHead.replaceChildren(el("tr",{},el("th",{scope:"col",textContent:"툴"}),...Object.keys(SCORES).map(c=>{
+  const th=el("th",{scope:"col"},el("button",{type:"button",textContent:SCORES[c],onclick(){drawGrid(by===c?null:c);$("grid").tHead.querySelectorAll("button")[Object.keys(SCORES).indexOf(c)].focus()}}));
+  if(by===c)th.ariaSort="descending";return th})));
+ $("grid").tBodies[0].replaceChildren(...rows.map(m=>el("tr",{},el("th",{scope:"row"},link(m.id)),...Object.keys(SCORES).map(c=>{const p=m.scores[c];
+  return p?el("td",{className:"v"+p.v,title:p.t,textContent:p.v}):el("td",{title:"근거가 되는 후기 없음",textContent:"–"})}))));
+ $("gridKey").replaceChildren(...LEVELS.map((t,i)=>el("span",{},el("b",{className:"v"+(i+1),textContent:i+1}),t)),el("span",{textContent:"– 후기 부족"}));
+ $("gridNote").textContent="점수는 측정값이 아니라 출처의 후기를 읽고 정리한 평가입니다."+(none.length?` 후기가 부족해 점수를 매기지 않은 툴: ${none.map(m=>m.name).join(", ")}`:"")}
+function meters(m){const cs=Object.keys(SCORES).filter(c=>m.scores?.[c]);if(!cs.length)return [];
+ return [el("h4",{textContent:"지표 (5점 만점)"}),el("ul",{className:"meters"},...cs.map(c=>{const p=m.scores[c],bar=el("i");bar.style.width=p.v*20+"%";
+  return el("li",{},el("strong",{textContent:SCORES[c]}),el("div",{className:"meter",ariaHidden:"true"},bar),el("span",{textContent:p.v+"점"}),el("div",{className:"sub"},p.t,...refs(p.s)))}))]}
 function goto(id){const m=D.models.find(m=>m.id===id);if(use&&!use.picks.some(p=>p.model===id))pick(null);
  $("q").value="";if(m.status==="retired")$("old").checked=true;drawModels();
  const e=$("m-"+id);e.open=true;e.scrollIntoView()}
@@ -172,7 +205,7 @@ function drawModels(){
   const info=[m.ko,STATUS[m.status]].filter(Boolean).join(" · "),why=use&&use.picks.find(p=>p.model===m.id).why;
   const body=el("div",{className:"body"},el("dl",{className:"spec"},...[["제작사",m.maker],["최대 길이",m.length],["화질",m.resolution],["소리",m.audio],["가격",m.price],["출시",m.released]]
    .map(([a,b])=>el("div",{},el("dt",{textContent:a}),el("dd",{textContent:b})))));
-  const cols=el("div",{className:"cols"});body.append(cols);
+  const cols=el("div",{className:"cols"});body.append(...meters(m),cols);
   if(m.strengths.length)cols.append(points("잘하는 것",m.strengths));
   else if(m.status!=="retired")cols.append(el("div",{className:"pro"},el("h4",{textContent:"잘하는 것"}),el("p",{textContent:"광고가 아닌 후기에서 확인된 장점이 아직 없습니다."})));
   cols.append(problems(m.weaknesses));
@@ -269,7 +302,7 @@ function draw(){
  $("uses").replaceChildren(...[null,FIND,...D.uses].map(u=>el("button",{type:"button",textContent:u?u.label:"전체",onclick(){pick(u);scrollTo(0,0)}})));
  $("tiles").replaceChildren(...D.uses.map(u=>{const m=D.models.find(m=>m.id===u.picks[0].model);
   return el("button",{type:"button",onclick(){pick(u);scrollTo(0,0)}},el("strong",{textContent:u.label}),el("span",{},el("small",{textContent:"1순위"}),el("em",{textContent:m.name})))}));
- drawProblems();pick(use===FIND?FIND:use&&D.uses.find(u=>u.label===use.label)||null);
+ drawProblems();drawGrid();pick(use===FIND?FIND:use&&D.uses.find(u=>u.label===use.label)||null);
  $("coverage").textContent=D.coverage||"";
  $("sources").replaceChildren(...Object.values(D.sources).map(s=>el("li",{},kind(s)+" · ",
   el("a",{href:s.url,target:"_blank",rel:"noopener noreferrer",textContent:s.title}),
