@@ -354,6 +354,12 @@
       "yt-jungle26",
       "pandaily"
      ]
+    },
+    {
+     "t": "참고 자료를 많이 넣어도 엉뚱한 결과가 2.5보다 적었습니다.",
+     "s": [
+      "es-post26"
+     ]
     }
    ],
    "weaknesses": [
@@ -392,6 +398,21 @@
       "es-post"
      ],
      "c": "limit"
+    },
+    {
+     "t": "소리는 2.5보다 나아지지 않았고 아쉽다는 평입니다.",
+     "s": [
+      "es-post26"
+     ],
+     "c": "audio"
+    },
+    {
+     "t": "단순한 영상에서는 2.5와 화질 차이를 느끼기 어렵습니다.",
+     "s": [
+      "yt-monkey26",
+      "es-post26"
+     ],
+     "c": "quality"
     }
    ],
    "ko": "시댄스 2.6",
@@ -405,24 +426,35 @@
      ]
     },
     "consistency": {
-     "v": 2,
-     "t": "이어 달라고 한 장면에 컷이 끼어들어 어색했습니다.",
+     "v": 3,
+     "t": "옷 갈아입는 장면은 2.5보다 자연스러웠지만, 이어 달라고 한 장면에 컷이 끼어들기도 했습니다.",
      "s": [
+      "yt-monkey26",
       "es-post"
      ]
     },
     "motion": {
      "v": 3,
-     "t": "복잡한 액션은 2.5와 큰 차이가 없다는 평입니다.",
+     "t": "복잡한 동작에서 2.5보다 조금 낫거나 비슷하다는 평입니다.",
      "s": [
+      "yt-monkey26",
       "yt-jungle26"
      ]
     },
     "quality": {
-     "v": 5,
-     "t": "비교한 네 모델 중 가장 실제처럼 보인다는 평입니다.",
+     "v": 4,
+     "t": "네 모델 중 가장 실제 같다는 평입니다. 다만 2.5와 화질 차이는 거의 없다고 합니다.",
      "s": [
-      "es-post"
+      "es-post",
+      "es-post26",
+      "yt-monkey26"
+     ]
+    },
+    "audio": {
+     "v": 2,
+     "t": "소리는 2.5와 똑같이 아쉽다는 평입니다.",
+     "s": [
+      "es-post26"
      ]
     },
     "price": {
@@ -927,6 +959,13 @@
       "en-tao"
      ],
      "c": "consistency"
+    },
+    {
+     "t": "잠옷에서 정장으로 갈아입는 장면에서 옷이 갑자기 바뀌었습니다.",
+     "s": [
+      "yt-monkey26"
+     ],
+     "c": "consistency"
     }
    ],
    "ko": "시댄스 2.5",
@@ -941,10 +980,11 @@
     },
     "consistency": {
      "v": 2,
-     "t": "짧은 드라마에서 장면마다 화풍과 인물이 달라졌습니다.",
+     "t": "장면마다 화풍과 인물이 달라지거나 옷이 갑자기 바뀌었습니다.",
      "s": [
       "en-tao",
-      "dok-edit"
+      "dok-edit",
+      "yt-monkey26"
      ]
     },
     "motion": {
@@ -955,9 +995,11 @@
      ]
     },
     "quality": {
-     "v": 2,
-     "t": "원본 이미지를 뿌옇게 바꾸는 경향이 있습니다.",
+     "v": 3,
+     "t": "2.6과 화질 차이는 거의 없지만, 원본 이미지를 뿌옇게 바꾸는 경향이 있습니다.",
      "s": [
+      "es-post26",
+      "yt-monkey26",
       "dok-happy"
      ]
     },
@@ -2049,6 +2091,21 @@
    "title": "Runway 요금제",
    "by": "Runway",
    "url": "https://www.runwayml.com/pricing"
+  },
+  "es-post26": {
+   "type": "youtube",
+   "title": "Seedance 2.6 Tested: Where are the improvements?",
+   "by": "Postandfly",
+   "date": "2026-12-17",
+   "url": "https://www.youtube.com/watch?v=82q0yA73cmk",
+   "region": "스페인어권"
+  },
+  "yt-monkey26": {
+   "type": "youtube",
+   "title": "씨댄스2.6 출시. seedance2.6 vs seedance2.5 결과물 비교",
+   "by": "에디터 몽키",
+   "date": "2026-12-22",
+   "url": "https://www.youtube.com/watch?v=vu6bfk0DjCw"
   }
  },
  "solves": {
@@ -2228,4 +2285,4 @@
    }
   ]
  }
-}
+}
