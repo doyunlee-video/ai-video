@@ -23,7 +23,7 @@ button,summary{cursor:pointer}
 :focus-visible{outline:3px solid #2997ff;outline-offset:3px}
 .sub{color:var(--sub);font-size:15px}
 .bar{position:sticky;top:0;z-index:2;background:#000;color:#fff;display:flex;align-items:center;gap:32px;padding:10px var(--pad)}
-.bar b{font-size:17px;white-space:nowrap}
+.bar b{flex:none;font-size:17px;white-space:nowrap}
 .cats{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:4px}
 .cats button{flex:none;padding:8px 16px;border-radius:99px;color:#d2d2d7}
 .cats button:hover{color:#fff}
@@ -73,7 +73,7 @@ time{display:block;color:var(--sub);font-size:15px;margin-bottom:4px}
 .compare .cols{display:block}.compare .con li{grid-template-columns:1fr;gap:0}
 .spec{display:flex;flex-wrap:wrap;gap:12px 36px}.spec dt{font-size:14px;color:var(--sub)}.spec dd{margin:0;font-weight:600}
 dl{margin:0}
-.ref{font-size:12px;vertical-align:super;line-height:0;color:var(--sub);padding:6px 3px}
+.ref{white-space:nowrap;font-size:12px;vertical-align:super;line-height:0;color:var(--sub);padding:6px 3px}
 #findView{display:grid;gap:40px}
 #say label{margin:0 0 14px;font-size:24px;font-weight:800;letter-spacing:-.03em}
 #say div{display:flex;gap:12px}
@@ -101,6 +101,17 @@ dl{margin:0}
 .meters li{display:grid;grid-template-columns:84px 120px 44px 1fr;gap:4px 12px;align-items:center;padding:6px 0}
 .meter{height:10px;border-radius:5px;background:#d3e4f7;overflow:hidden}.meter i{display:block;height:100%;border-radius:0 5px 5px 0;background:var(--blue)}
 .compare .meters li{grid-template-columns:84px 1fr 44px}.compare .meters li>:last-child{grid-column:1/-1}
+#vsPick{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+#vsPick select{appearance:none;width:100%;padding:16px 48px 16px 20px;text-overflow:ellipsis;border-radius:16px;background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%231d1d1f' stroke-width='2'%3E%3Cpath d='m1 1 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 20px center;border:2px solid var(--ink);font-weight:700}
+#vsPick select:last-child{border:1px solid #8a8a90}
+#vs{width:100%;margin-top:16px;padding:12px 28px 20px;border-collapse:separate;border-spacing:0;table-layout:fixed;background:var(--card);border-radius:22px}
+#vs :is(th,td){padding:16px 20px 16px 0;text-align:left;vertical-align:top;border-top:1px solid var(--line)}
+#vs thead :is(th,td){border:0}#vs thead th{font-size:clamp(20px,2vw,30px);line-height:1.25;letter-spacing:-.03em}
+#vs thead .sub{display:block;margin-top:6px;line-height:1.5;letter-spacing:0;font-weight:400}
+#vs tr>:first-child{width:130px}
+#vs .meter{margin:8px 0}#vsNote{margin-top:14px}
+#vs .rank{margin:0 0 0 8px;padding:1px 10px}
+.vsgo{margin-top:16px;padding:12px 24px;border-radius:99px;background:var(--blue);color:#fff;font-weight:700}.vsgo:hover{background:#0055ad}
 .warn{margin-top:10px;color:var(--bad)}
 .src{margin-top:14px;padding-left:28px;list-style:decimal;font-size:15px}.src li{margin-bottom:6px}
 .empty{padding:20px 0;color:var(--sub)}
@@ -111,7 +122,11 @@ input[type=checkbox]{width:20px;height:20px;accent-color:var(--blue)}
 footer{padding:clamp(40px,4vw,72px) var(--pad) 72px}
 @media(min-width:1100px){#found{grid-template-columns:1fr 1fr}#found>li:first-child{grid-column:1/-1}.src{columns:2;column-gap:64px}}
 @media(max-width:1099px){.tiles{grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px}.tiles button{min-height:140px;gap:20px;padding:20px}}
-@media(max-width:700px){#say div{flex-direction:column}.bar{flex-direction:column;align-items:flex-start;gap:4px}.cats{max-width:100%}html{scroll-padding-top:110px}.model{scroll-margin-top:110px}.con li{grid-template-columns:1fr;gap:0}.tiles button{min-height:0}.meters li{grid-template-columns:84px 1fr 44px}.meters li>:last-child{grid-column:1/-1}#grid th{font-size:13px;padding:6px 1px}}
+@media(max-width:700px){#say div{flex-direction:column}.bar{flex-direction:column;align-items:flex-start;gap:4px}.cats{max-width:100%}html{scroll-padding-top:110px}.model{scroll-margin-top:110px}.con li{grid-template-columns:1fr;gap:0}.tiles button{min-height:0}.meters li{grid-template-columns:84px 1fr 44px}.meters li>:last-child{grid-column:1/-1}#grid th{font-size:13px;padding:6px 1px}
+#vsPick{grid-template-columns:1fr}#vs{display:block;padding:8px 16px 16px}#vs :is(thead,tbody){display:block}
+#vs tr{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:0 14px;padding:14px 0;border-top:1px solid var(--line)}#vs thead tr{border:0}
+#vs tr>:is(th,td){width:auto;padding:0;border:0}#vs tbody th{grid-column:1/-1;margin-bottom:6px}#vs thead td{display:none}#vs thead th{font-size:18px}
+#vs tbody td{font-size:15px}#vs tbody td::before{content:attr(data-n);display:block;font-size:13px;color:var(--sub)}#vs .rank{margin-left:4px;padding:0 8px;font-size:13px}}
 </style>
 </head>
 <body>
@@ -129,7 +144,8 @@ footer{padding:clamp(40px,4vw,72px) var(--pad) 72px}
   <section class="pad" id="gridBox"><h2>툴별 지표 한눈에 보기</h2>
    <p class="sub">숫자가 클수록 그 부분의 평이 좋습니다. 항목 이름을 누르면 점수가 높은 순서로 바뀌고, 툴 이름을 누르면 점수의 이유와 출처가 나옵니다.</p>
    <table id="grid"><thead></thead><tbody></tbody></table>
-   <div class="key sub" id="gridKey"></div><p class="sub" id="gridNote"></p></section>
+   <div class="key sub" id="gridKey"></div><p class="sub" id="gridNote"></p>
+   <button type="button" class="vsgo" id="vsGo">툴 서로 비교하기</button></section>
   <section class="pad"><h2>이번 주 소식</h2><ul class="cards" id="news"></ul>
    <details class="more" id="newsMore"><summary>소식 더 보기</summary><ul class="cards" id="newsRest"></ul></details></section>
  </div>
@@ -138,6 +154,11 @@ footer{padding:clamp(40px,4vw,72px) var(--pad) 72px}
    <div><input id="want" autocomplete="off" maxlength="300" placeholder="예: 처음인데 싸게 한국어로 말하는 화장품 광고를 만들고 싶어"><button>추천받기</button></div>
    <p id="said" role="status"></p></form>
   <section id="foundBox" hidden><h2>추천 툴</h2><p class="sub" id="foundNote"></p><ol id="found" aria-live="polite"></ol></section>
+ </div>
+ <div class="pad" id="vsView" hidden>
+  <div id="vsPick"></div>
+  <table id="vs"><thead></thead><tbody></tbody></table>
+  <p class="sub" id="vsNote"></p>
  </div>
  <section class="pad" id="listView"><h2 id="listTitle"></h2>
   <input type="search" id="q" placeholder="모델이나 특징 검색" aria-label="모델 검색">
@@ -190,6 +211,34 @@ function drawGrid(by){const live=D.models.filter(m=>m.status!=="retired"),v=(m,c
 function meters(m){const cs=Object.keys(SCORES).filter(c=>m.scores?.[c]);if(!cs.length)return [];
  return [el("h4",{textContent:"지표 (5점 만점)"}),el("ul",{className:"meters"},...cs.map(c=>{const p=m.scores[c],bar=el("i");bar.style.width=p.v*20+"%";
   return el("li",{},el("strong",{textContent:SCORES[c]}),el("div",{className:"meter",ariaHidden:"true"},bar),el("span",{textContent:p.v+"점"}),el("div",{className:"sub"},p.t,...refs(p.s)))}))]}
+// 비교: 고른 툴 2~3개의 지표와 기본 정보를 나란히 보여 준다. 점수는 위 지표와 같은 scores 를 쓴다
+const VERSUS={label:"툴 비교하기",picks:[]};
+let vs=[];
+function openVersus(id){if(id)vs=[id,...vs.filter(v=>v!==id)].slice(0,2);pick(VERSUS);scrollTo(0,0)}
+function drawVersus(){const live=D.models.filter(m=>m.status!=="retired");
+ vs=vs.filter(id=>live.some(m=>m.id===id));for(const m of live)if(vs.length<2&&!vs.includes(m.id))vs.push(m.id);
+ $("vsPick").replaceChildren(...[0,1,2].map(i=>{const s=el("select",{ariaLabel:`비교할 툴 ${i+1}`,onchange(){
+   if(s.value)vs[i]=s.value;else vs.splice(i,1);drawVersus();$("vsPick").children[i].focus()}},
+  ...(i===2?[el("option",{value:"",textContent:"+ 하나 더 비교 (선택)"})]:[]),
+  ...live.map(m=>el("option",{value:m.id,textContent:m.ko?`${m.name} (${m.ko})`:m.name,disabled:vs.includes(m.id)&&vs[i]!==m.id})));
+  s.value=vs[i]||"";return s}));
+ const ms=vs.map(id=>live.find(m=>m.id===id)),cs=Object.keys(SCORES);
+ // 앞섬: 두 툴 이상에 점수가 있고, 가장 높은 툴이 하나뿐일 때만
+ const lead=Object.fromEntries(cs.map(c=>{const v=ms.map(m=>m.scores?.[c]?.v||0),top=Math.max(...v);
+  return [c,v.filter(Boolean).length>1&&v.filter(x=>x===top).length===1?v.indexOf(top):-1]}));
+ const row=(name,cell)=>el("tr",{},el("th",{scope:"row",textContent:name}),...ms.map((m,i)=>{const td=el("td",{},...cell(m,i));td.dataset.n=m.name;return td}));
+ $("vs").style.setProperty("--n",ms.length);
+ $("vs").tHead.replaceChildren(el("tr",{},el("td"),...ms.map((m,i)=>{const win=cs.filter(c=>lead[c]===i).map(c=>SCORES[c]);
+  const a=link(m.id);a.textContent=m.name;
+  return el("th",{scope:"col"},a,el("span",{className:"sub",textContent:[m.ko,STATUS[m.status]].filter(Boolean).join(" · ")}),
+   el("span",{className:"sub",textContent:win.length?`앞선 지표: ${win.join(", ")}`:"앞선 지표 없음"}))})));
+ $("vs").tBodies[0].replaceChildren(row("잘 맞는 영상",m=>[m.bestFor]),
+  ...cs.map(c=>row(SCORES[c],(m,i)=>{const p=m.scores?.[c];if(!p)return [el("span",{className:"sub",textContent:"– 후기 부족"})];
+   const bar=el("i");bar.style.width=p.v*20+"%";
+   return [el("strong",{textContent:p.v+"점"}),...(lead[c]===i?[el("span",{className:"rank top",textContent:"앞섬"})]:[]),
+    el("div",{className:"meter",ariaHidden:"true"},bar),el("div",{className:"sub"},p.t,...refs(p.s))]})),
+  ...[["가격","price"],["최대 길이","length"],["해상도","resolution"],["소리 생성","audio"],["출시","released"]].map(([t,k])=>row(t,m=>[m[k]])));
+ $("vsNote").textContent="지표는 5점 만점이며, 측정값이 아니라 출처의 후기를 읽고 정리한 평가입니다. 후기가 부족하거나 점수가 같으면 앞섬을 표시하지 않습니다. 툴 이름을 누르면 장단점을 모두 볼 수 있습니다."}
 function goto(id){const m=D.models.find(m=>m.id===id);if(use&&!use.picks.some(p=>p.model===id))pick(null);
  $("q").value="";if(m.status==="retired")$("old").checked=true;drawModels();
  const e=$("m-"+id);e.open=true;e.scrollIntoView()}
@@ -206,6 +255,7 @@ function drawModels(){
   const body=el("div",{className:"body"},el("dl",{className:"spec"},...[["제작사",m.maker],["최대 길이",m.length],["화질",m.resolution],["소리",m.audio],["가격",m.price],["출시",m.released]]
    .map(([a,b])=>el("div",{},el("dt",{textContent:a}),el("dd",{textContent:b})))));
   const cols=el("div",{className:"cols"});body.append(...meters(m),cols);
+  if(m.status!=="retired")body.append(el("button",{type:"button",className:"vsgo",textContent:"다른 툴과 비교하기",onclick(){openVersus(m.id)}}));
   if(m.strengths.length)cols.append(points("잘하는 것",m.strengths));
   else if(m.status!=="retired")cols.append(el("div",{className:"pro"},el("h4",{textContent:"잘하는 것"}),el("p",{textContent:"광고가 아닌 후기에서 확인된 장점이 아직 없습니다."})));
   cols.append(problems(m.weaknesses));
@@ -283,11 +333,11 @@ $("say").onsubmit=submitText;
 function pick(u){use=u;$("q").value="";
  [...$("uses").children].forEach(b=>b.setAttribute("aria-pressed",b.textContent===(u?u.label:"전체")));
  $("allView").hidden=$("oldWrap").hidden=$("q").hidden=!!u;
- $("findView").hidden=u!==FIND;$("listView").hidden=u===FIND;$("heroHome").hidden=!!u;if(u===FIND)drawFound();
- const best=u&&u!==FIND&&D.models.find(m=>m.id===u.picks[0].model);
- $("heroTitle").replaceChildren(...(best?[u.label+"에는 ",el("span",{className:"nb",textContent:best.name})]:[u?"지금 상황을 알려 주세요":"어떤 영상을 만드세요?"]));
+ $("findView").hidden=u!==FIND;$("vsView").hidden=u!==VERSUS;$("listView").hidden=u===FIND||u===VERSUS;$("heroHome").hidden=!!u;if(u===FIND)drawFound();if(u===VERSUS)drawVersus();
+ const best=u&&u!==FIND&&u!==VERSUS&&D.models.find(m=>m.id===u.picks[0].model);
+ $("heroTitle").replaceChildren(...(best?[u.label+"에는 ",el("span",{className:"nb",textContent:best.name})]:[u===VERSUS?"어떤 툴을 비교할까요?":u?"지금 상황을 알려 주세요":"어떤 영상을 만드세요?"]));
  const on=$("uses").querySelector("[aria-pressed=true]");if(on)$("uses").scrollLeft=on.offsetLeft-$("uses").offsetLeft-40;
- $("heroSub").textContent=!u?"하나를 누르면 잘 맞는 AI 툴을 바로 보여 드립니다.":best?u.picks[0].why:"원하는 걸 글로 적으면 바로 추천합니다.";
+ $("heroSub").textContent=!u?"하나를 누르면 잘 맞는 AI 툴을 바로 보여 드립니다.":best?u.picks[0].why:u===VERSUS?"툴을 2~3개 고르면 지표와 가격을 나란히 보여 드립니다.":"원하는 걸 글로 적으면 바로 추천합니다.";
  $("listTitle").textContent=u?"추천 모델 비교":"모델별 장단점";
  drawModels()}
 function draw(){
@@ -299,10 +349,10 @@ function draw(){
  if($("week").selectedIndex<=0&&days>9)$("notice").append(el("div",{className:"notice",textContent:`${days}일 동안 새로 수집하지 못했습니다. Claude 앱을 켜 두면 밀린 업데이트가 실행됩니다.`}));
  const news=D.news.map(n=>el("li",{},el("time",{textContent:n.date||""}),el("div",{},n.t,...refs(n.s))));
  $("news").replaceChildren(...news.slice(0,3));$("newsRest").replaceChildren(...news.slice(3));$("newsMore").hidden=news.length<4;
- $("uses").replaceChildren(...[null,FIND,...D.uses].map(u=>el("button",{type:"button",textContent:u?u.label:"전체",onclick(){pick(u);scrollTo(0,0)}})));
+ $("uses").replaceChildren(...[null,FIND,VERSUS,...D.uses].map(u=>el("button",{type:"button",textContent:u?u.label:"전체",onclick(){pick(u);scrollTo(0,0)}})));
  $("tiles").replaceChildren(...D.uses.map(u=>{const m=D.models.find(m=>m.id===u.picks[0].model);
   return el("button",{type:"button",onclick(){pick(u);scrollTo(0,0)}},el("strong",{textContent:u.label}),el("span",{},el("small",{textContent:"1순위"}),el("em",{textContent:m.name})))}));
- drawProblems();drawGrid();pick(use===FIND?FIND:use&&D.uses.find(u=>u.label===use.label)||null);
+ drawProblems();drawGrid();pick(use===FIND||use===VERSUS?use:use&&D.uses.find(u=>u.label===use.label)||null);
  $("coverage").textContent=D.coverage||"";
  $("sources").replaceChildren(...Object.values(D.sources).map(s=>el("li",{},kind(s)+" · ",
   el("a",{href:s.url,target:"_blank",rel:"noopener noreferrer",textContent:s.title}),
@@ -313,6 +363,7 @@ function load(src){const s=el("script",{src});s.onload=()=>{s.remove();draw()};
  s.onerror=()=>{$("notice").replaceChildren(el("div",{className:"notice",textContent:"이 기록을 불러오지 못했습니다."}))};document.head.append(s)}
 (window.RADAR_WEEKS||[]).forEach((w,i)=>$("week").append(el("option",{value:w,textContent:w+(i?"":" (최신)")})));
 $("week").onchange=e=>load(e.target.selectedIndex?`data/history/${e.target.value}.js`:"data/latest.js");
+$("vsGo").onclick=()=>openVersus();
 $("cta").onclick=()=>{pick(FIND);scrollTo(0,0)};
 $("q").oninput=drawModels;$("old").onchange=drawModels;
 load("data/latest.js");
