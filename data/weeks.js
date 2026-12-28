@@ -1,1 +1,1 @@
-window.RADAR_WEEKS=["2026-12-23"];
+window.RADAR_WEEKS=["2026-12-28", "2026-12-23"];
