@@ -167,7 +167,6 @@ footer{padding:clamp(40px,4vw,72px) var(--pad) 72px}
  <footer><p class="sub" id="updated"></p><label class="sub">지난 기록 <select id="week"></select></label>
   <details class="more" id="srcBox"><summary>출처 보기 (광고 제외)</summary><p class="sub" id="coverage"></p><ol class="src" id="sources"></ol></details></footer>
 </main>
-<script src="data/weeks.js"></script>
 <script>
 const $=id=>document.getElementById(id),wide=matchMedia("(min-width:1100px)");
 const STATUS={new:"신규",current:"",preview:"미리보기 버전",fading:"단계적 종료 중",retired:"서비스 종료"};
@@ -359,9 +358,10 @@ function draw(){
   [s.by,s.date].filter(Boolean).map(x=>" · "+x).join("")+(s.adNote?" · "+s.adNote:""))));
  $("main").hidden=false;
 }
-function load(src){const s=el("script",{src});s.onload=()=>{s.remove();draw()};
+// 주소 뒤에 시각을 붙여, 브라우저가 저장해 둔 예전 자료 대신 항상 최신 자료를 받는다
+function load(src,done=draw){const s=el("script",{src:src+"?t="+Date.now()});s.onload=()=>{s.remove();done()};
  s.onerror=()=>{$("notice").replaceChildren(el("div",{className:"notice",textContent:"이 기록을 불러오지 못했습니다."}))};document.head.append(s)}
-(window.RADAR_WEEKS||[]).forEach((w,i)=>$("week").append(el("option",{value:w,textContent:w+(i?"":" (최신)")})));
+load("data/weeks.js",()=>window.RADAR_WEEKS.forEach((w,i)=>$("week").append(el("option",{value:w,textContent:w+(i?"":" (최신)")}))));
 $("week").onchange=e=>load(e.target.selectedIndex?`data/history/${e.target.value}.js`:"data/latest.js");
 $("vsGo").onclick=()=>openVersus();
 $("cta").onclick=()=>{pick(FIND);scrollTo(0,0)};
