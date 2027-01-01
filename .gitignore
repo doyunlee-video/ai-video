@@ -4,6 +4,7 @@
 !/.nojekyll
 !/index.html
 !/icon.ico
+!/AGENTS.md
 !/CLAUDE.md
 !/UPDATE.md
 !/collect_youtube.py
